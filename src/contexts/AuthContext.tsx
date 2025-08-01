@@ -4,12 +4,25 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { User } from "@supabase/auth-helpers-nextjs";
 import { createClientSupabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
+import { AuthError, Session } from "@supabase/supabase-js";
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<any>;
-  signUp: (email: string, password: string) => Promise<any>;
+  signIn: (
+    email: string,
+    password: string
+  ) => Promise<{
+    data: { session: Session | null; user: User | null };
+    error: AuthError | null;
+  }>;
+  signUp: (
+    email: string,
+    password: string
+  ) => Promise<{
+    data: { session: Session | null; user: User | null };
+    error: AuthError | null;
+  }>;
   signOut: () => Promise<void>;
 }
 

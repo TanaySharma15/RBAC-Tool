@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { createClientSupabase } from "@/lib/supabase";
 import { Trash2 } from "lucide-react";
+import { Permission } from "../assignments/page";
 
 export default function PermissionsPage() {
   const supabase = createClientSupabase();
-  const [permissions, setPermissions] = useState<any[]>([]);
+  const [permissions, setPermissions] = useState<Permission[]>([]);
   const [newPermission, setNewPermission] = useState("");
   const [description, setDescription] = useState("");
 

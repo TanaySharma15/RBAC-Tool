@@ -6,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { createClientSupabase } from "@/lib/supabase";
 import { Trash2 } from "lucide-react";
+import { Role } from "../assignments/page";
 
 export default function RolesPage() {
   const supabase = createClientSupabase();
-  const [roles, setRoles] = useState<any[]>([]);
+  const [roles, setRoles] = useState<Role[]>([]);
   const [newRole, setNewRole] = useState("");
   const [description, setDescription] = useState("");
 

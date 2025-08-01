@@ -62,7 +62,7 @@ export default function SignUpPage() {
             <CardHeader>
               <CardTitle className="text-green-600">Check Your Email</CardTitle>
               <CardDescription>
-                We've sent you a confirmation link to complete your
+                We&apos;ve sent you a confirmation link to complete your
                 registration.
               </CardDescription>
             </CardHeader>

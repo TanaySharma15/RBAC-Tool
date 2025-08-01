@@ -12,12 +12,29 @@ import {
 import { Button } from "@/components/ui/button";
 import { createClientSupabase } from "@/lib/supabase";
 import { Trash2 } from "lucide-react";
+export type Role = {
+  id: string;
+  name: string;
+  description?: string;
+};
 
+export type Permission = {
+  id: string;
+  name: string;
+  description?: string;
+};
+
+export type RolePermission = {
+  role_id: string;
+  permission_id: string;
+  roles: { name: string };
+  permissions: { name: string };
+};
 export default function RolePermissionsPage() {
   const supabase = createClientSupabase();
-  const [roles, setRoles] = useState<any[]>([]);
-  const [permissions, setPermissions] = useState<any[]>([]);
-  const [rolePermissions, setRolePermissions] = useState<any[]>([]);
+  const [roles, setRoles] = useState<Role[]>([]);
+  const [permissions, setPermissions] = useState<Permission[]>([]);
+  const [rolePermissions, setRolePermissions] = useState<RolePermission[]>([]);
   const [selectedRoleId, setSelectedRoleId] = useState("");
   const [selectedPermissionId, setSelectedPermissionId] = useState("");
 
